@@ -1,0 +1,25 @@
+{% extends "_layout.html" %}
+
+{% block title %}Order Accepted{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="p-4 bg-success bg-opacity-10 border rounded">
+
+        <h2 class="text-success fw-bold mb-4">ПРИЙНЯТЕ ЗАМОВЛЕННЯ</h2>
+
+        <p><b>Одержувач:</b> {{ data.first_name }} {{ data.last_name }}</p>
+
+        <p><b>Адреса:</b><br>
+            {{ data.postal }}, {{ data.country }}<br>
+            {{ data.region }}, {{ data.city }}<br>
+            {{ data.street }}{% if data.street2 %}, {{ data.street2 }}{% endif %}
+        </p>
+
+        <p><b>Дата та час доставки:</b> {{ data.delivery_date }} {{ data.delivery_time }}</p>
+
+        <p><b>Підпис:</b> {{ data.signature }}</p>
+
+    </div>
+</div>
+{% endblock %}

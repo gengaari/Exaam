@@ -1,0 +1,180 @@
+{% extends "_layout.html" %}
+
+{% block title %}Forms-delivery{% endblock %}
+
+{% block content %}
+<h1 class="display-4"> Форми: практика. Форма доставки замовлення.</h1>
+
+<div class="row">
+    <div class="form-delivery col col-xxl-6 offset-xxl-3 col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 col-md-12">
+       <div class="bg-delivery p-4">
+            <form method="post" class="p-3">
+            {% csrf_token %}
+            <h4>Форма доставки замовлення</h4>
+
+            <b class="fs-5">Name</b>
+            <div class="row mb-3">
+
+                <div class="col col-6">
+                    <input
+                        type="text"
+                        class="form-control {% if form.first_name.errors %}is-invalid{% endif %}"
+                        name="{{ form.first_name.name }}"
+                        value="{{ form.first_name.value|default_if_none:'' }}"
+                        placeholder="{{ form.first_name.label }}"
+                    />
+
+                    {% if form.first_name.errors %}
+                    <div class="invalid-feedback">
+                        {{ form.first_name.errors.0 }}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="col col-6">
+                    <input
+                        type="text"
+                        class="form-control {% if form.last_name.errors %}is-invalid{% endif %}"
+                        name="{{ form.last_name.name }}"
+                        value="{{ form.last_name.value|default_if_none:'' }}"
+                        placeholder="{{ form.last_name.label }}"
+                    />
+
+                    {% if form.last_name.errors %}
+                    <div class="invalid-feedback">
+                        {{ form.last_name.errors.0 }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <b class="fs-5">Address</b>
+
+            <div class="mb-2">
+                <input
+                    type="text"
+                    class="form-control {% if form.street.errors %}is-invalid{% endif %}"
+                    name="{{ form.street.name }}"
+                    value="{{ form.street.value|default_if_none:'' }}"
+                    placeholder="{{ form.street.label }}"
+                />
+                {% if form.street.errors %}
+                <div class="invalid-feedback">{{ form.street.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="mb-3">
+                <input
+                    type="text"
+                    class="form-control"
+                    name="{{ form.street2.name }}"
+                    value="{{ form.street2.value|default_if_none:'' }}"
+                    placeholder="{{ form.street2.label }}"
+                />
+            </div>
+
+            <div class="row mb-3">
+                <div class="col col-6">
+                    <input
+                        type="text"
+                        class="form-control {% if form.city.errors %}is-invalid{% endif %}"
+                        name="{{ form.city.name }}"
+                        value="{{ form.city.value|default_if_none:'' }}"
+                        placeholder="{{ form.city.label }}"
+                    />
+                    {% if form.city.errors %}
+                    <div class="invalid-feedback">{{ form.city.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="col col-6">
+                    <input
+                        type="text"
+                        class="form-control {% if form.region.errors %}is-invalid{% endif %}"
+                        name="{{ form.region.name }}"
+                        value="{{ form.region.value|default_if_none:'' }}"
+                        placeholder="{{ form.region.label }}"
+                    />
+                    {% if form.region.errors %}
+                    <div class="invalid-feedback">{{ form.region.errors.0 }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+
+            <div class="row mb-3">
+                <div class="col col-6">
+                    <input
+                        type="text"
+                        class="form-control {% if form.postal.errors %}is-invalid{% endif %}"
+                        name="{{ form.postal.name }}"
+                        value="{{ form.postal.value|default_if_none:'' }}"
+                        placeholder="{{ form.postal.label }}"
+                    />
+                    {% if form.postal.errors %}
+                    <div class="invalid-feedback">{{ form.postal.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="col col-6">
+                    <select
+                        class="form-control"
+                        name="{{ form.country.name }}"
+                    >
+                        {% for value, label in form.country.field.choices %}
+                        <option value="{{ value }}" {% if form.country.value == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <b class="fs-5">Date of Delivery</b>
+            <div class="mb-3">
+                <input
+                    type="date"
+                    class="form-control {% if form.delivery_date.errors %}is-invalid{% endif %}"
+                    name="{{ form.delivery_date.name }}"
+                    value="{{ form.delivery_date.value|default_if_none:'' }}"
+                />
+                {% if form.delivery_date.errors %}
+                <div class="invalid-feedback">{{ form.delivery_date.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <b class="fs-5">Time of Delivery</b>
+            <div class="mb-3">
+                <input
+                    type="time"
+                    class="form-control {% if form.delivery_time.errors %}is-invalid{% endif %}"
+                    name="{{ form.delivery_time.name }}"
+                    value="{{ form.delivery_time.value|default_if_none:'' }}"
+                />
+                {% if form.delivery_time.errors %}
+                <div class="invalid-feedback">{{ form.delivery_time.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <b class="fs-5">Signature</b>
+            <div class="mb-3">
+                <input
+                    type="text"
+                    class="form-control {% if form.signature.errors %}is-invalid{% endif %}"
+                    name="{{ form.signature.name }}"
+                    value="{{ form.signature.value|default_if_none:'' }}"
+                />
+                {% if form.signature.errors %}
+                <div class="invalid-feedback">{{ form.signature.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+
+            <button class="btn btn-primary w-100">SEND</button>
+
+            </form>
+       </div>
+    </div>
+</div>
+
+{% endblock %}

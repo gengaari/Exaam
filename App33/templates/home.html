@@ -1,0 +1,35 @@
+{% extends "_layout.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h1 class="display-4">{{page_header}}</h1>
+
+<h2 class="display-5">Змiст</h2>
+
+<div class="list-group">
+    <a class="list-group-item list-group-item-action fs-5" href="/about"><i class="bi bi-person-fill"></i>  Про нас</a>
+    <a class="list-group-item list-group-item-action fs-5" href="/clonning"><i class="bi bi-copy"></i>  Інструкція з клонування проєкту з Гітхаба</a>
+    <a class="list-group-item list-group-item-action fs-5" href="/layouting"><i class="bi bi-layout-text-window"></i>  Шаблонізація - створення єдиного оточення</a>
+    <a class="list-group-item list-group-item-action fs-5" href="/models"><i class="bi bi-database-add"></i>  Модели. Зберегать данные в БД</a>
+    <a class="list-group-item list-group-item-action fs-5" href="/statics"><i class="bi bi-folder-check"></i>  Підключення статичних файлів-ресурсів</a>
+    <a class="list-group-item list-group-item-action fs-5" href="/signup"><i class="bi bi-person-add"></i>  Регистрация нового пользователя</a>
+    <a class="list-group-item list-group-item-action fs-5" href="/params"><i class="bi bi-file-bar-graph"></i>  Передача параметрiв у запитi</a>
+    <a class="list-group-item list-group-item-action fs-5" href="/lottery"><i class="bi bi-dice-6-fill"></i>  Лотерея 6 із 42</a>
+    <a class="list-group-item list-group-item-action fs-5" href="/forms"><i class="bi bi-ui-checks"></i>  Форми. Передача комплексних параметрiв</a>
+    <a class="list-group-item list-group-item-action fs-5" href="/forms-styled"><i class="bi bi-postcard"></i>  Стилизация форм та повидомлень валидации</a>
+    <a class="list-group-item list-group-item-action fs-5" href="/forms-delivery"><i class="bi bi-truck"></i>  практика. Форма доставки замовлення </a>
+    <a class="list-group-item list-group-item-action fs-5" href="/seed"><i class="bi bi-flower3"></i>  Сидование: внесение начальных данных </a>
+    <a class="list-group-item list-group-item-action fs-5" href="/item-create"><i class="bi bi-send-fill"></i>  Додати товар </a>
+    <a class="list-group-item list-group-item-action fs-5" href="/privacy"><i class="bi bi-lock"></i>  Політика конфіденційності</a>
+</div>
+
+<p>
+    передано: x = {{x}}
+</p>
+{% endblock %}
+
+{% block footer %}
+<i style="font-weight:700;">Сторінка завантажена о {{ current_time }}</i>
+
+{% endblock %}

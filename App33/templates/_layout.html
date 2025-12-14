@@ -1,0 +1,205 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App33 - {% block title %}{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'bootstrap-icons/bootstrap-icons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <link rel="icon" href="{% static 'img/Python.png' %}">
+    <style>
+        body{
+            margin : 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 100%;
+            min-height: 100vh;
+        }
+        header, footer{
+            padding: 10px 20px;
+            background-color: rgb(134, 129, 129);
+        }
+        main{
+            flex-grow: 1;
+        }
+        nav ul{
+            list-style: none;
+            display: inline-block;
+        }
+        nav ul li{
+            display: inline-block;
+        }
+        nav a{
+            color: inherit;
+            text-decoration: none;
+            padding: 15px 20px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="/">
+                    <img src="{% static 'img/Python.png' %}" alt="Logo" width="30" height="24" class="d-inline-block align-text-top">
+                    Project-33</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about" title="Про нас">
+                            <i class="bi bi-person-fill" style = "font-size: 1.5rem;"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/clonning" title="Інструкція з клонування проєкту з Гітхаба">
+                            <i class="bi bi-copy" style = "font-size: 1.5rem;"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/layouting" title="Шаблонізація">
+                            <i class="bi bi-layout-text-window" style = "font-size: 1.5rem;"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/models" title="Модели">
+                            <i class="bi bi-database-add" style = "font-size: 1.5rem;"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/statics" title="Підключення статичних файлів-ресурсів">
+                            <i class="bi bi-folder-check" style = "font-size: 1.5rem;"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/params" title="Передача параметрiв у запитi">
+                            <i class="bi bi-file-bar-graph" style = "font-size: 1.5rem;"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/lottery" title="Лотерея 6 із 42">
+                            <i class="bi bi-dice-6-fill" style = "font-size: 1.5rem;"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/forms" title="Форми. Передача комплексних параметрiв">
+                            <i class="bi bi-ui-checks" style = "font-size: 1.5rem;"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/forms-styled" title="Стилизация форм та повидомлень валидации">
+                            <i class="bi bi-postcard" style = "font-size: 1.5rem;"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/forms-delivery" title="практика. Форма доставки замовлення">
+                            <i class="bi bi-truck" style = "font-size: 1.5rem;"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/seed" title="Сидование: внесение начальных данных">
+                            <i class="bi bi-flower3" style = "font-size: 1.5rem;"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/item-create" title="Додати товар">
+                            <i class="bi bi-send-fill" style = "font-size: 1.5rem;"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/privacy" title="Політика конфіденційності">
+                            <i class="bi bi-lock" style = "font-size: 1.5rem;"></i></a>
+                    </li>
+                </ul>
+                <form class="d-flex mx-auto" role="search" method="get" action="/params">
+                    <input class="form-control me-2" type="search"
+                        name="q"
+                        placeholder="Search" aria-label="Search"/>
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+
+                <a class="nav-link" href="/admin" title="Админ панель">
+                    <i class="bi bi-speedometer2 me-3" style = "font-size: 1.5rem;"></i>
+                </a>
+                <a class="nav-link" href="/signup" title="Регистрация нового пользователя">
+                    <i class="bi bi-person-add" style = "font-size: 1.5rem;"></i>
+                </a>
+                <!-- Button trigger modal -->
+                <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#authModal"> 
+                    <i class="bi bi-box-arrow-in-right"></i>    
+                </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="text-center py-3">
+        &copy; 2025, IT STEP Academy
+        <br>
+        {% block footer %}{% endblock %}
+    </footer>
+
+    <!-- Modal -->
+     <div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="authModalLabel">Аудентификация</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="auth-error"
+                        class="alert alert-danger d-none"
+                        role="alert">
+                    </div>
+
+                    <div class="input-group mb-3">
+                        <label
+                            class = "input-group-text"
+                            for="auth-modal-login"
+                            id="auth-modal-login-addon">
+                            <i class="bi bi-key"></i>
+                        </label>
+                        <input 
+                            type="login"
+                            class="form-control"
+                            id="auth-modal-login"
+                            placeholder="Логин"    
+                            aria-label="Логин" 
+                            aria-describedby="auth-modal-login-addon"
+                        />
+                        <div class="invalid-feedback">
+                            Невозможное значение   
+                        </div>
+                    </div>
+
+                    <div class="input-group mb-3">
+                        <label
+                            class = "input-group-text"
+                            for="auth-modal-password"
+                            id="auth-modal-password-addon">
+                            <i class="bi bi-key"></i>
+                        </label>
+                        <input 
+                            type="password"
+                            class="form-control"
+                            id="auth-modal-password"
+                            placeholder="Пароль"    
+                            aria-label="Пароль" 
+                            aria-describedby="auth-modal-password-addon"
+                        />
+                        <div class="invalid-feedback">
+                            Невозможное значение   
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-primary" id="auth-modal-btn">Войти</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'bootstrap/js/bootstrap.min.js' %}"></script>
+    <script src="{% static '/js/site.js' %}"></script>
+</body>
+</html>

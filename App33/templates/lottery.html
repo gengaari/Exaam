@@ -1,0 +1,29 @@
+{% extends "_layout.html" %}
+{% load static %}
+
+{% block title %}Lottery{% endblock %}
+
+{% block content %}
+<h1 class="display-5">Лотерея 6 із 42</h1>
+<p>Оновлюйте сторінку, щоб отримати нові випадкові числа!</p>
+
+<div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 20px;">
+    {% for n in numbers %}
+        <div style="
+            width: 70px; 
+            height: 70px; 
+            border-radius: 50%; 
+            background-color: rgb(0, 0, 0); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            font-weight: bold; 
+            font-size: 22px;
+            color: white;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        ">
+            {{ n }}
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

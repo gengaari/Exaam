@@ -1,0 +1,51 @@
+{% extends "_layout.html" %}
+{% load static %}
+
+{% block title %}Forms{% endblock %}
+
+{% block content %}
+<h1 class="display-5">Форми. Передача комплексних параметрiв</h1>
+
+<p>
+    Форми (HTML-форми) - iнструментария браузера для передачи даных до сервера.
+    Форми задаються парным тегом <code>&lt;form id="the-form"&gt;&lt;/form&gt;</code>, миж
+    якымы розмищуютьсяс елементы форм (<code>input, button, select, textarea</code>)
+    Якщо елемнт не може бути помищенный миж тегами форми, то прив'язаты його до 
+    форми можна атрибутом form: <code> &lt;input form="the-form".../&gt;</code>, де
+    "the-form" - цу индентыфикатор формы. Надсыланя форми инициюэться натысненням  елементу 
+    з типом <code>type="submit"</code>. При надсыланни форма збираэ данин про вси свои
+    елементи, яки мають всстановлення атрибут <code>name</code>
+</p>
+<p>
+    Django маэ видбувани засоби, що спрощують побудову форм та прийому их даних.
+    Вона э класами, що спадкуються вид класу Form 
+</p>
+<p>
+    Писля декларации форму можна зобразити в одному з закладених способыв:
+
+</p>
+<div class="row">
+    <div class="col">
+        <h4>as_div</h4>
+        {{form.as_div}}
+    </div>
+    <div class="col">
+        <h4>as_p</h4>
+        {{form.as_p}}
+    </div>
+    <div class="col">
+        <h4>as_ul</h4>
+        <ul>
+            {{form.as_ul}}
+        </ul>
+    </div>
+    <div class="col">
+        <h4>as_table</h4>
+        <table>
+            {{form.as_table}}
+        </table>
+    </div>
+</div>
+
+
+{% endblock %}

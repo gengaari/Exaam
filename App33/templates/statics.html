@@ -1,0 +1,64 @@
+{% extends "_layout.html" %}
+{% load static %}
+
+{% block title %}Statics{% endblock %}
+
+{% block content %}
+<h1 class="display-5">Робота зi статичними файлами</h1>
+<p>
+    Статичнi файли - ресурси сайту, що не змiнюютьсяс при перезапитах -
+    картинки, файли стилiв та скриптiв, звуки, вiдео тощо.
+    Зазвичай, якщо запит мiстить iм'я iснуючого файлу, то серверавтоматично завантажуэ його у вiдповiдь. Проте,
+    формально, запит не прямо звертяэться до файлу, а це робить сервер при видповидных налаштуваннях. У Django автоматично вывантаження
+    файлив немаэ, необхидно зминвати налаштування серверу. 
+</p>
+<ul>
+    <li>знаходимо та видкрываэмо файо налаштувань проэкту (/Project33/settings.py)</li>
+    <li>Знаходымо роздил з коментарем # Static files (CSS, JS, Images)
+        Додаэмо инструкции <br/>
+        <code>
+            STATICFILES = [                     <br/>
+            &emsp; BASE_DIR / "App33/Static"    <br/>
+            ]                                   <br/>
+        </code>
+    </li>
+    <li>
+        Створюэмо дыректорию App33/static (папку static у директории застосунку App33).
+        У ний - пиддиректорию css, у ний - файл site.css
+    </li>
+    <li>
+        Вносимо змины до _layout.html - до початку додаэмо {% load static %}, у 
+        заголовну частину - додаэмо посилання 
+        <code>
+            &LT;<link rel="stylesheet" href="{&percnt; static 'css/site.css' &percnt;}">
+        </code>
+    </li>
+    <li>Оновлюэмо сторинку на браузери, спостериграэмо за пидключення стилей</li>
+    <li>Директиву {% load static %} повторюэмо у всых файлах - шаблоанх,
+        у якиъ э звернення до ресурсив.
+    </li>
+</ul>
+<h3>Приклад зображення:</h3>
+<img src="{% static 'img/Python.png' %}" alt="Python logo" width="150" class="mb-3">
+
+<h3>Аудіо:</h3>
+<p>SZA - Good Days</p>
+<audio controls>
+    <source src="{% static 'audio/sza.mp3' %}" type="audio/mpeg">
+    Ваш браузер не підтримує аудіо.
+</audio>
+
+<h3>Відео:</h3>
+<video width="320" height="240" controls>
+    <source src="{% static 'video/dancing.mp4' %}" type="video/mp4">
+    Ваш браузер не підтримує відео.
+</video>
+
+<h3>Документ (PDF):</h3>
+<p>
+    <a href="{% static 'docs/document.pdf' %}" target="_blank" class="btn btn-outline-primary">
+        Відкрити PDF-документ
+    </a>
+</p>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "_layout.html" %}
+
+{% block title %}Успіх{% endblock %}
+
+{% block content %}
+<h1 class="display-5 text-success">Товар додано!</h1>
+
+<div class="bg-delivery p-3 mt-4">
+    <h4>Ви додали:</h4>
+    <p><b>Назва:</b> {{ data.title }}</p>
+    <p><b>Ціна:</b> {{ data.price }}</p>
+    <p><b>Опис:</b> {{ data.description }}</p>
+</div>
+
+<a class="btn btn-secondary mt-3" href="/item/create/">Додати ще один</a>
+{% endblock %}
